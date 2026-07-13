@@ -8,7 +8,7 @@ function Signup() {
             Start your handwritten notes journey
           </h1>
           <p className="mt-3 text-sm leading-6 text-[#4a5f4a]">
-            Gather your ideas in a simple, warm space that feels personal and clear.
+            Gather your ideas in a simple warm space that feels personal and clear.
           </p>
 
           <div className="mt-6 rounded-[14px] border border-[#76a973]/35 bg-[#fcfbe8] p-4 text-sm text-[#4a5f4a]">
