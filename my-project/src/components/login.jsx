@@ -1,4 +1,44 @@
-function Login() {
+import { Link, useNavigate,useNavigation } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { LoginApi } from "@/api/auth";
+
+export default function Login() {
+   const route = useNavigate();
+
+  const [formData, setFormData] = useState({
+     email : "",
+     password : ""
+  });
+
+  const [error, setError] = useState(null);
+  const [isloading, setLoading] = useState(null);
+
+  function handleChange(e) {
+     const {name , value} = e.target;
+     setFormData(prev => ({
+        ...prev,
+        [name]: value
+     }))
+  };
+
+  async function handleSubmit(e) {
+     e.preventDefault();
+     setError(null)
+
+     try{
+        await LoginApi(formData)
+        
+        setFormData({ email: "", password: ""});
+
+        route('/dashboard')
+     }catch (err){
+        const message = err.response?.data?.message || "Something went Wrong";
+        setError(message)
+     } finally{
+        setLoading(false)
+     }
+  }
+
   return (
     <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-[20px] border border-[#76a973]/40 bg-[#fcfbe8] text-[#2f4f2f]">
       <div className="flex flex-col lg:flex-row">
@@ -17,7 +57,7 @@ function Login() {
         </div>
 
         <div className="flex flex-1 flex-col justify-center p-8 sm:p-10 lg:p-12">
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
               <label className="mb-2 block text-sm font-medium text-[#4a5f4a]" htmlFor="login-email">
                 Email
@@ -25,6 +65,9 @@ function Login() {
               <input
                 id="login-email"
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="you@example.com"
                 className="w-full rounded-[12px] border border-[#76a973]/40 bg-[#fcfbe8] px-4 py-3 text-sm text-[#2f4f2f] outline-none transition focus:border-[#76a973] focus:ring-2 focus:ring-[#76a973]/20"
               />
@@ -37,10 +80,15 @@ function Login() {
               <input
                 id="login-password"
                 type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
                 placeholder="••••••••"
                 className="w-full rounded-[12px] border border-[#76a973]/40 bg-[#fcfbe8] px-4 py-3 text-sm text-[#2f4f2f] outline-none transition focus:border-[#76a973] focus:ring-2 focus:ring-[#76a973]/20"
               />
             </div>
+
+            {error && <h4 className="text-[14px] text-red-900">{error}</h4>}
 
             <button
               type="submit"
@@ -50,13 +98,11 @@ function Login() {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-[#4a5f4a]">
+          <Link to="/signup" className="mt-4 text-center text-sm text-[#4a5f4a]">
             New here? Create a fresh account.
-          </p>
+          </Link>
         </div>
       </div>
     </div>
   )
 }
-
-export default Login
